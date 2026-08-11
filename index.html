@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5" />
+  <title>Alex Rivera · Premium Portfolio</title>
+  <!-- Google Fonts (modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0c0f14;
+      color: #eef2f6;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* glassmorphism base */
+    .glass {
+      background: rgba(20, 25, 35, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 32px;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    /* sections */
+    section {
+      padding: 80px 0 60px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, #b388ff, #7c4dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, #b388ff, transparent);
+      border-radius: 4px;
+    }
+
+    /* ----- HERO ----- */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 40px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .hero-content h1 .highlight {
+      background: linear-gradient(135deg, #d4bfff, #9c7cf0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content .profession {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #b0bcdb;
+      margin: 12px 0 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-content .short-bio {
+      font-size: 1.05rem;
+      color: #c8d0e6;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 14px 34px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c4dff, #b388ff);
+      color: #fff;
+      box-shadow: 0 8px 18px -6px #7c4dff80;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px -6px #7c4dffb3;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #eef2f6;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #b388ff;
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-photo {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 30px 40px -20px #000000aa;
+      background: #1e2430;
+      transition: transform 0.4s ease;
+    }
+
+    .profile-photo:hover {
+      transform: scale(1.02);
+    }
+
+    /* social icons in hero */
+    .social-links {
+      display: flex;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.2s ease;
+      color: #d0dbf5;
+    }
+
+    .social-links a:hover {
+      background: #7c4dff30;
+      border-color: #b388ff;
+      color: #fff;
+      transform: translateY(-4px);
+    }
+
+    /* cards grid */
+    .grid-2col, .grid-3col {
+      display: grid;
+      gap: 30px;
+    }
+
+    .grid-2col { grid-template-columns: repeat(2,1fr); }
+    .grid-3col { grid-template-columns: repeat(3,1fr); }
+
+    .card {
+      padding: 28px 24px;
+      background: rgba(18, 24, 34, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 28px;
+      transition: all 0.25s ease;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background: rgba(30, 38, 52, 0.6);
+      border-color: rgba(179, 136, 255, 0.2);
+      box-shadow: 0 20px 30px -12px #00000080;
+    }
+
+    /* skill bars */
+    .skill-item {
+      margin: 18px 0;
+    }
+
+    .skill-item .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: #242b3a;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #b388ff, #7c4dff);
+      width: 0%;
+      transition: width 1s ease;
+    }
+
+    /* project cards */
+    .project-img {
+      width: 100%;
+      height: 180px;
+      background: #1c2332;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c8bb0;
+      font-size: 2.8rem;
+      background: linear-gradient(145deg, #1e2638, #141b28);
+      border: 1px solid #2d364a;
+    }
+
+    /* education, experience, testimonials */
+    .edu-item, .exp-item, .testimonial-item {
+      padding: 20px 0 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .edu-item:last-child, .exp-item:last-child { border-bottom: none; }
+
+    .testimonial-item {
+      border-bottom: none;
+      background: rgba(255,255,255,0.02);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-item i {
+      color: #b388ff;
+      font-size: 1.4rem;
+      opacity: 0.6;
+      margin-right: 8px;
+    }
+
+    /* contact form */
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 16px 20px;
+      background: rgba(10, 14, 22, 0.7);
+      border: 1px solid #2f384b;
+      border-radius: 40px;
+      font-size: 1rem;
+      color: #eef2f6;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+      margin-bottom: 18px;
+      font-family: inherit;
+    }
+
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: #b388ff;
+      box-shadow: 0 0 0 3px #7c4dff30;
+    }
+
+    .contact-form textarea {
+      border-radius: 28px;
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      background: linear-gradient(135deg, #7c4dff, #b388ff);
+      border: none;
+      padding: 16px 40px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px -6px #7c4dff80;
+      width: 100%;
+    }
+
+    .contact-form button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px -6px #7c4dffb3;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      color: #7a86a4;
+      font-size: 0.9rem;
+    }
+
+    /* responsive */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-content .short-bio { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .social-links { justify-content: center; }
+      .profile-photo { width: 240px; height: 240px; }
+      .grid-3col { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2col, .grid-3col { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 2.6rem; }
+      .section-title { font-size: 1.8rem; }
+      .profile-photo { width: 180px; height: 180px; }
+      .btn-primary, .btn-outline { padding: 12px 24px; }
+    }
+
+    /* animated skill fill (visible) */
+    .skill-fill.animated {
+      width: var(--width) !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Hi, I'm <span class="highlight">Alex Rivera</span></h1>
+        <div class="profession">Product Designer &amp; Frontend Architect</div>
+        <p class="short-bio">Crafting immersive digital experiences with a blend of design thinking and clean code. 6+ years of turning ideas into pixel-perfect products.</p>
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary"><i class="fas fa-file-pdf"></i> Download Resume</a>
+          <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Contact</a>
+        </div>
+        <div class="social-links">
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23222a3a'/%3E%3Ccircle cx='50' cy='40' r='18' fill='%23b388ff' opacity='0.3'/%3E%3Ccircle cx='50' cy='75' r='20' fill='%237c4dff' opacity='0.15'/%3E%3Ctext x='22' y='56' font-family='Inter' font-size='28' fill='%23d4dff5' font-weight='700'%3EAR%3C/text%3E%3C/svg%3E" 
+             alt="Profile photo of Alex Rivera" class="profile-photo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title"><span>About</span> Me</h2>
+      <div class="glass" style="padding: 40px 36px;">
+        <p style="font-size:1.1rem; max-width: 800px; color: #d2ddf5;">I'm a multidisciplinary designer & developer who believes in the power of minimal, human-centered design. From concept to launch, I bring products to life with a focus on performance and aesthetics. Currently working with startups and enterprises to shape the future of digital interfaces.</p>
+        <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-top: 28px;">
+          <div><span style="color:#b388ff; font-weight:700;">📍</span> San Francisco, CA</div>
+          <div><span style="color:#b388ff; font-weight:700;">📧</span> alex@riv.design</div>
+          <div><span style="color:#b388ff; font-weight:700;">📱</span> +1 (415) 867‑5309</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS with animated bars -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title"><span>Skills</span> &amp; expertise</h2>
+      <div class="grid-2col">
+        <div class="card">
+          <h4 style="margin-bottom: 12px; font-weight:600;">Frontend</h4>
+          <div class="skill-item"><div class="skill-label"><span>React / Next</span><span>92%</span></div><div class="skill-bar"><div class="skill-fill" style="--width:92%"></div></div></div>
+          <div class="skill-item"><div class="skill-label"><span>TypeScript</span><span>88%</span></div><div class="skill-bar"><div class="skill-fill" style="--width:88%"></div></div></div>
+          <div class="skill-item"><div class="skill-label"><span>UI/UX Design</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="--width:85%"></div></div></div>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 12px; font-weight:600;">Backend &amp; Tools</h4>
+          <div class="skill-item"><div class="skill-label"><span>Node.js</span><span>78%</span></div><div class="skill-bar"><div class="skill-fill" style="--width:78%"></div></div></div>
+          <div class="skill-item"><div class="skill-label"><span>Figma</span><span>94%</span></div><div class="skill-bar"><div class="skill-fill" style="--width:94%"></div></div></div>
+          <div class="skill-item"><div class="skill-label"><span>Tailwind / CSS</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="--width:90%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + EXPERIENCE + ACHIEVEMENTS (combined) -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title"><span>Education</span> &amp; Experience</h2>
+      <div class="grid-2col">
+        <div class="card">
+          <div class="edu-item"><i class="fas fa-graduation-cap" style="color:#b388ff; margin-right:10px;"></i> <strong>M.S. Human-Computer Interaction</strong> — Stanford (2020)</div>
+          <div class="edu-item"><i class="fas fa-graduation-cap" style="color:#b388ff; margin-right:10px;"></i> <strong>B.A. Computer Science</strong> — UC Berkeley (2017)</div>
+          <div style="margin-top:18px; border-top:1px solid #2f384b; padding-top:18px;">
+            <span style="background: #7c4dff20; padding:6px 16px; border-radius:40px; font-size:0.85rem; border:1px solid #7c4dff30;">🏆 Adobe Design Award 2022</span>
+            <span style="background: #7c4dff20; padding:6px 16px; border-radius:40px; font-size:0.85rem; border:1px solid #7c4dff30; margin-left:8px;">📜 Figma Certified</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="exp-item"><strong>Lead Product Designer</strong> — DesignStudio (2022–present)</div>
+          <div class="exp-item"><strong>Frontend Developer</strong> — Cloudlytics (2019–2022)</div>
+          <div class="exp-item"><strong>UI/UX Intern</strong> — CreativeAgency (2018)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title"><span>Projects</span> &amp; Portfolio</h2>
+      <div class="grid-3col">
+        <div class="card"><div class="project-img"><i class="fas fa-cloud-moon"></i></div><h4>Nebula Dashboard</h4><p style="color:#b0bedd;">Analytics platform for SaaS, real-time data.</p></div>
+        <div class="card"><div class="project-img"><i class="fas fa-mobile-alt"></i></div><h4>Voyage App</h4><p style="color:#b0bedd;">Travel planning with AR &amp; community features.</p></div>
+        <div class="card"><div class="project-img"><i class="fas fa-cube"></i></div><h4>3D Configurator</h4><p style="color:#b0bedd;">Interactive product configurator for furniture.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title"><span>Services</span></h2>
+      <div class="grid-3col">
+        <div class="card"><i class="fas fa-paint-brush" style="font-size:2.4rem; color:#b388ff; margin-bottom:14px;"></i><h4>UI/UX Design</h4><p style="color:#b0bedd;">Wireframing, prototyping, design systems.</p></div>
+        <div class="card"><i class="fas fa-code" style="font-size:2.4rem; color:#b388ff; margin-bottom:14px;"></i><h4>Frontend Dev</h4><p style="color:#b0bedd;">React, Next.js, performance optimization.</p></div>
+        <div class="card"><i class="fas fa-rocket" style="font-size:2.4rem; color:#b388ff; margin-bottom:14px;"></i><h4>Product Strategy</h4><p style="color:#b0bedd;">MVP planning, user research, growth.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title"><span>Testimonials</span></h2>
+      <div class="grid-2col">
+        <div class="testimonial-item glass"><i class="fas fa-quote-left"></i> “Alex transformed our product vision into a stunning, user-friendly interface. A true professional.” <br><span style="color:#b388ff;">— Sarah K., CTO</span></div>
+        <div class="testimonial-item glass"><i class="fas fa-quote-left"></i> “The most collaborative designer I've ever worked with. Delivered ahead of schedule.” <br><span style="color:#b388ff;">— Mike R., Product Lead</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title"><span>Contact</span> me</h2>
+      <div class="glass" style="padding: 40px;">
+        <form class="contact-form">
+          <input type="text" placeholder="Full name" required />
+          <input type="email" placeholder="Email address" required />
+          <textarea placeholder="Tell me about your project..."></textarea>
+          <button type="submit"><i class="fas fa-paper-plane"></i> Send message</button>
+        </form>
+        <div style="display:flex; gap:20px; justify-content:center; margin-top:28px; flex-wrap:wrap;">
+          <a href="#" style="color:#b0bedd;"><i class="fab fa-github fa-lg"></i></a>
+          <a href="#" style="color:#b0bedd;"><i class="fab fa-linkedin-in fa-lg"></i></a>
+          <a href="#" style="color:#b0bedd;"><i class="fab fa-twitter fa-lg"></i></a>
+          <a href="#" style="color:#b0bedd;"><i class="fab fa-dribbble fa-lg"></i></a>
+          <a href="#" style="color:#b0bedd;"><i class="fab fa-youtube fa-lg"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">© 2026 Alex Rivera · crafted with <span style="color:#b388ff;">✦</span></div>
+  </footer>
+
+  <!-- script for skill bars animation on scroll -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const skillFills = document.querySelectorAll('.skill-fill');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+          }
+        });
+      }, { threshold: 0.6 });
+      skillFills.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
